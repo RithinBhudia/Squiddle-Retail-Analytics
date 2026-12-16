@@ -11,13 +11,134 @@
 
 # CELL ********************
 
+import requests
+
 valut_url = "https://squiddle-keyvault.vault.azure.net/"
 
 client_id = notebookutils.credentials.getSecret(valut_url, "ebay-client-id")
 
 client_secret = notebookutils.credentials.getSecret(valut_url, "ebay-client-secret")
 
-print("Credentials retrieved successfully")
+token_endpoint = "https://api.ebay.com/identity/v1/oauth2/token"
+
+r = requests.post(token_endpoint, auth=(client_id, client_secret),data = {
+    "grant_type" : "client_credentials",
+    "scope": "https://api.ebay.com/oauth/api_scope"
+}, timeout = 30)
+
+r.raise_for_status()
+
+response_data = r.json()
+access_token = r.json()["access_token"]
+
+print("authentication successful")
+
+search_endpoint = "https://api.ebay.com/buy/browse/v1/item_summary/search"
+
+# what were searching for
+params = {
+    "q": "cycling bib shorts",
+    "limit": 200,
+    "offset": 0
+}
+
+# how request should be handeled
+headers = {
+    "Authorization": f"Bearer {access_token}",
+    "X-EBAY-C-MARKETPLACE-ID": "EBAY_GB"
+}
+
+
+search_r = requests.get(
+    search_endpoint,
+    headers = headers,
+    params = params,
+    timeout = 30
+)
+
+search_r.raise_for_status()
+
+listing_data_bib_shorts = search_r.json()
+
+for n in [200, 400]:
+    # what were searching for
+    params = {
+        "q": "cycling bib shorts",
+        "limit": 200,
+        "offset": n
+    }
+
+    # how request should be handeled
+    headers = {
+        "Authorization": f"Bearer {access_token}",
+        "X-EBAY-C-MARKETPLACE-ID": "EBAY_GB"
+    }
+
+    search_r_temp = requests.get(
+        search_endpoint,
+        headers = headers,
+        params = params,
+        timeout = 30
+    )
+    search_r_temp.raise_for_status()
+
+    listing_data_bib_shorts["itemSummaries"].extend(search_r_temp.json().get("itemSummaries", []))
+
+
+print("data extraction successful")
+print("Listings retrieved:", len(listing_data_bib_shorts["itemSummaries"]))
+
+
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+listing_data_bib_shorts.keys()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+len(listing_data_bib_shorts.get("itemSummaries", []))
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+items = listing_data_bib_shorts["itemSummaries"]
+
+unique_ids = set(item["itemId"] for item in items)
+
+print("Total listings:", len(items))
+print("Unique listings:", len(unique_ids))
+print("Duplicates:", len(items) - len(unique_ids))
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
 
 # METADATA ********************
 
