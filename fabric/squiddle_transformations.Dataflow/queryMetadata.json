@@ -1,0 +1,23 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "squiddle_transformations",
+  "queryGroups": [],
+  "documentLocale": "en-GB",
+  "queriesMetadata": {
+    "squiddle_sales csv": {
+      "queryId": "7875d6b1-7c16-4841-b40b-00d15a53a9cc",
+      "queryName": "squiddle_sales csv"
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"1e7a87b7-104b-41df-9959-ad031b896046\",\"DatasourceId\":\"ed11772f-4420-4285-8057-5f6bda82065b\"}"
+    }
+  ],
+  "allowNativeQueries": false
+}
