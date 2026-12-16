@@ -113,6 +113,7 @@ listing_data_bib_shorts.keys()
 
 len(listing_data_bib_shorts.get("itemSummaries", []))
 
+
 # METADATA ********************
 
 # META {
