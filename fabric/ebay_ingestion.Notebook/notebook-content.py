@@ -112,29 +112,6 @@ mens_sports_shorts = extract_listings("mens cycling sports shorts")
 
 # CELL ********************
 
-bib_shorts.keys()
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-len(bib_shorts.get("itemSummaries", []))
-
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
 items = bib_shorts["itemSummaries"]
 
 unique_ids = set(item["itemId"] for item in items)
@@ -153,16 +130,29 @@ print("Duplicates:", len(items) - len(unique_ids))
 # CELL ********************
 
 import json
+from pyspark.sql.functions import col, lit
 
-items = bib_shorts["itemSummaries"]
+def transform_listings(data, category):
 
-json_dump  = [json.dumps(item) for item in items]
+    items = data["itemSummaries"]
 
-df_bib_shorts = spark.read.json(
-    spark.sparkContext.parallelize(json_dump)
-)
+    json_dump  = [json.dumps(item) for item in items]
 
-df_bib_shorts.printSchema()
+    df = spark.read.json(
+        spark.sparkContext.parallelize(json_dump)
+    )
+
+    df_cleaned = df.select(
+        col("itemId").alias("item_id"),
+        col("title"),
+        col("price.value").cast("decimal(12,2)").alias("price"),
+        col("price.currency").alias("currency"),
+        col("condition"),
+        col("itemWebUrl").alias("listing_url"),
+        lit(category).alias("search_category")
+    )
+
+    return df_cleaned
 
 # METADATA ********************
 
@@ -173,19 +163,31 @@ df_bib_shorts.printSchema()
 
 # CELL ********************
 
-from pyspark.sql.functions import col, lit
+df_bib_shorts = transform_listings(bib_shorts,  "Mens Bib Shorts")
 
-df_bib_shorts_cleaned = df_bib_shorts.select(
-    col("itemId").alias("item_id"),
-    col("title"),
-    col("price.value").cast("decimal(12,2)").alias("price"),
-    col("price.currency").alias("currency"),
-    col("condition"),
-    col("itemWebUrl").alias("listing_url"),
-    lit("Mens Bib Shorts").alias("search_category")
+df_womens_tights = transform_listings(womens_tights,"Womens Tights")
+
+df_sports_shorts = transform_listings(mens_sports_shorts,"Mens Sports Shorts")
+
+
+# combine the data
+ebay_df = df_bib_shorts.unionByName(
+    df_womens_tights.unionByName(
+        df_sports_shorts
+    )
 )
+display(ebay_df)
 
-display(df_bib_shorts_cleaned)
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+ebay_df.count()
 
 # METADATA ********************
 
