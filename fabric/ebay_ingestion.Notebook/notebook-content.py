@@ -185,9 +185,161 @@ display(ebay_df)
 # META   "language_group": "synapse_pyspark"
 # META }
 
+# MARKDOWN ********************
+
+# ## Data Quality Validation
+
 # CELL ********************
 
-ebay_df.count()
+# total number of records
+print(ebay_df.count())
+
+# check records per category
+ebay_df.groupBy("search_category").count().show()
+
+# check for duplicate listings (ID)
+ebay_df.groupBy("item_id").count().filter("count > 1").show()
+# number of duplicate item IDs
+print("duplicate ID's:",ebay_df.count() - ebay_df.select("item_id").distinct().count())
+print("duplicate ID, search_category pairs:",ebay_df.count() - ebay_df.select(["item_id", "search_category"]).distinct().count())
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+from pyspark.sql.functions import countDistinct, col
+
+# do the duplicate id products have the same prices?
+ebay_df.groupBy("item_id").agg(
+    countDistinct("price").alias("distinct_price")
+).filter(
+    col("distinct_price")> 1
+).show()
+
+# inspect the one item
+ebay_df.filter(
+    col("item_id") == "v1|267863670197|0"
+).show()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# Duplicate price consistency check: Only one listed ID was found to have multiple listing with different prices. These prices are very similar and as the products are listed as used, it will be excluded from the new product competitor benchmark. This prevents the price inconsistancy from affecting the final analysis.
+
+# CELL ********************
+
+# how many items are prices 0 or under
+print(ebay_df.filter(col("price") <= 0).count())
+
+# price distributions
+ebay_df.select("price").describe().show()
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# ## Data Cleaning
+
+# CELL ********************
+
+from pyspark.sql.functions import col, lower, trim
+
+# copy dataframe to clean
+ebay_cleaned = ebay_df
+
+# remove duplicates for item_id and search_category pairs
+ebay_cleaned = ebay_cleaned.dropDuplicates(
+    ["item_id", "search_category"]
+)
+
+# before and after reccord counts
+print("Before:", ebay_df.count())
+print("After:", ebay_cleaned.count())
+
+ebay_cleaned = ebay_cleaned.withColumn(
+    "title_cleaned",
+    lower(trim(col("title")))
+)
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+display(ebay_cleaned)
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+from pyspark.sql.functions import when
+
+# add column for when the items have the relevent words in them.
+ebay_cleaned = ebay_cleaned.withColumn(
+    "is_relevant",
+    when(
+        col("search_category") == "Mens Bib Shorts",
+        col("title_cleaned").contains("bib") & col("title_cleaned").contains("shorts")
+        ).when(
+            col("search_category") == "Womens Tights",
+            col("title_cleaned").contains("tights")
+        ).when(
+            col("search_category") == "Mens Sports Shorts",
+            col("title_cleaned").contains("shorts") 
+        ).otherwise(False)
+        )
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+ebay_cleaned.select("is_relevant").filter(
+    col("is_relevant") == False
+).count()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+ebay_cleaned.filter(col("search_category") == "Mens Bib Shorts").groupBy("is_relevant").count().show()
 
 # METADATA ********************
 
