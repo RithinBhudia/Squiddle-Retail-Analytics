@@ -68,7 +68,7 @@ def extract_listings(query):
     for n in [200, 400, 600]:
         # what were searching for
         params = {
-            "q": "cycling bib shorts",
+            "q": query,
             "limit": 200,
             "offset": n
         }
@@ -197,6 +197,9 @@ print(ebay_df.count())
 # check records per category
 ebay_df.groupBy("search_category").count().show()
 
+# check all items are in GBP
+ebay_df.groupBy("currency").count().show()
+
 # check for duplicate listings (ID)
 ebay_df.groupBy("item_id").count().filter("count > 1").show()
 # number of duplicate item IDs
@@ -254,6 +257,38 @@ ebay_df.select("price").describe().show()
 # META   "language_group": "synapse_pyspark"
 # META }
 
+# CELL ********************
+
+# exploring conditions
+ebay_df.groupBy("condition").count().show()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+# new with box is unusual packaging for clothing, investigate
+
+ebay_df.filter(
+    col("condition") == "New with box"
+).select("title", "search_category").show(truncate=False)
+# conclusion: its a little off to have a box packaging, but nothing unusual other than that.
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# MARKDOWN ********************
+
+# **Product condition validation:** Most listings are either new with tags (1,142) or used (1,060). Only new products, with or without tags, will be included to ensure a fair price comparison with Squiddle.
+
 # MARKDOWN ********************
 
 # ## Data Cleaning
@@ -288,18 +323,13 @@ ebay_cleaned = ebay_cleaned.withColumn(
 
 # CELL ********************
 
-display(ebay_cleaned)
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
 from pyspark.sql.functions import when
+
+
+ebay_cleaned = ebay_cleaned.withColumn(
+    "condition_cleaned",
+    lower(trim(col("condition")))
+)
 
 # add column for when the items have the relevent words in them.
 ebay_cleaned = ebay_cleaned.withColumn(
@@ -312,11 +342,12 @@ ebay_cleaned = ebay_cleaned.withColumn(
             col("title_cleaned").contains("tights")
         ).when(
             col("search_category") == "Mens Sports Shorts",
-            col("title_cleaned").contains("shorts") 
+            col("title_cleaned").contains("shorts") & ~col("title_cleaned").contains("bib")
         ).otherwise(False)
         )
 
 
+
 # METADATA ********************
 
 # META {
@@ -326,20 +357,58 @@ ebay_cleaned = ebay_cleaned.withColumn(
 
 # CELL ********************
 
-ebay_cleaned.select("is_relevant").filter(
-    col("is_relevant") == False
+# show how many are relevant/ not relevant from each search category.
+ebay_cleaned.groupBy("search_category").pivot("is_relevant").count().show()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+ebay_cleaned = ebay_cleaned.withColumn(
+    "is_comparable",
+    when(
+        col("is_relevant") &
+        col("condition_cleaned").isin(
+            "new",
+            "new with tags",
+            "new without tags"
+        ) &
+        (col("price") > 0) &
+        (col("currency") == "GBP"),
+        True
+    ).otherwise(False)
+)
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+# is_comparable split by search_category
+ebay_cleaned.groupBy("search_category").pivot("is_comparable").count().show()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+# check -- should be 0.
+ebay_cleaned.filter(
+    col("is_comparable") & ~col("is_relevant")
 ).count()
-
-# METADATA ********************
-
-# META {
-# META   "language": "python",
-# META   "language_group": "synapse_pyspark"
-# META }
-
-# CELL ********************
-
-ebay_cleaned.filter(col("search_category") == "Mens Bib Shorts").groupBy("is_relevant").count().show()
 
 # METADATA ********************
 
