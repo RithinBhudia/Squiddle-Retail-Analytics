@@ -152,6 +152,50 @@ print("Duplicates:", len(items) - len(unique_ids))
 
 # CELL ********************
 
+import json
+
+items = bib_shorts["itemSummaries"]
+
+json_dump  = [json.dumps(item) for item in items]
+
+df_bib_shorts = spark.read.json(
+    spark.sparkContext.parallelize(json_dump)
+)
+
+df_bib_shorts.printSchema()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+from pyspark.sql.functions import col, lit
+
+df_bib_shorts_cleaned = df_bib_shorts.select(
+    col("itemId").alias("item_id"),
+    col("title"),
+    col("price.value").cast("decimal(12,2)").alias("price"),
+    col("price.currency").alias("currency"),
+    col("condition"),
+    col("itemWebUrl").alias("listing_url"),
+    lit("Mens Bib Shorts").alias("search_category")
+)
+
+display(df_bib_shorts_cleaned)
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
 
 # METADATA ********************
 
