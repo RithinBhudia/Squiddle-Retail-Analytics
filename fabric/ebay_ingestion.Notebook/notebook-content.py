@@ -33,39 +33,18 @@ access_token = r.json()["access_token"]
 
 print("authentication successful")
 
-search_endpoint = "https://api.ebay.com/buy/browse/v1/item_summary/search"
-
-# what were searching for
-params = {
-    "q": "cycling bib shorts",
-    "limit": 200,
-    "offset": 0
-}
-
-# how request should be handeled
-headers = {
-    "Authorization": f"Bearer {access_token}",
-    "X-EBAY-C-MARKETPLACE-ID": "EBAY_GB"
-}
 
 
-search_r = requests.get(
-    search_endpoint,
-    headers = headers,
-    params = params,
-    timeout = 30
-)
+def extract_listings(query):
 
-search_r.raise_for_status()
 
-listing_data_bib_shorts = search_r.json()
+    search_endpoint = "https://api.ebay.com/buy/browse/v1/item_summary/search"
 
-for n in [200, 400]:
     # what were searching for
     params = {
-        "q": "cycling bib shorts",
+        "q": query,
         "limit": 200,
-        "offset": n
+        "offset": 0
     }
 
     # how request should be handeled
@@ -74,19 +53,52 @@ for n in [200, 400]:
         "X-EBAY-C-MARKETPLACE-ID": "EBAY_GB"
     }
 
-    search_r_temp = requests.get(
+
+    search_r = requests.get(
         search_endpoint,
         headers = headers,
         params = params,
         timeout = 30
     )
-    search_r_temp.raise_for_status()
 
-    listing_data_bib_shorts["itemSummaries"].extend(search_r_temp.json().get("itemSummaries", []))
+    search_r.raise_for_status()
+
+    listing_data = search_r.json()
+
+    for n in [200, 400, 600]:
+        # what were searching for
+        params = {
+            "q": "cycling bib shorts",
+            "limit": 200,
+            "offset": n
+        }
+
+        # how request should be handeled
+        headers = {
+            "Authorization": f"Bearer {access_token}",
+            "X-EBAY-C-MARKETPLACE-ID": "EBAY_GB"
+        }
+
+        search_r_temp = requests.get(
+            search_endpoint,
+            headers = headers,
+            params = params,
+            timeout = 30
+        )
+        search_r_temp.raise_for_status()
+
+        listing_data["itemSummaries"].extend(search_r_temp.json().get("itemSummaries", []))
+
+    return listing_data
 
 
 print("data extraction successful")
-print("Listings retrieved:", len(listing_data_bib_shorts["itemSummaries"]))
+
+bib_shorts = extract_listings("mens cycling bib shorts")
+
+womens_tights = extract_listings("womens cycling tights")
+
+mens_sports_shorts = extract_listings("mens cycling sports shorts")
 
 
 
@@ -100,7 +112,7 @@ print("Listings retrieved:", len(listing_data_bib_shorts["itemSummaries"]))
 
 # CELL ********************
 
-listing_data_bib_shorts.keys()
+bib_shorts.keys()
 
 # METADATA ********************
 
@@ -111,7 +123,7 @@ listing_data_bib_shorts.keys()
 
 # CELL ********************
 
-len(listing_data_bib_shorts.get("itemSummaries", []))
+len(bib_shorts.get("itemSummaries", []))
 
 
 # METADATA ********************
@@ -123,7 +135,7 @@ len(listing_data_bib_shorts.get("itemSummaries", []))
 
 # CELL ********************
 
-items = listing_data_bib_shorts["itemSummaries"]
+items = bib_shorts["itemSummaries"]
 
 unique_ids = set(item["itemId"] for item in items)
 
