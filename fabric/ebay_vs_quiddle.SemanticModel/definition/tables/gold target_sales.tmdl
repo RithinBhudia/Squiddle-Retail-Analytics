@@ -1,0 +1,175 @@
+table 'gold target_sales'
+	lineageTag: b994fe5d-c3e8-41d3-b92c-45618171a631
+
+	measure 'Average Monthly Profit' =
+			
+			DIVIDE(
+			    SUM('gold target_sales'[profit]),
+			    DISTINCTCOUNT('gold target_sales'[MonthStart])
+			)
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: 64dec962-34a5-477d-b788-0c3f21a8bb67
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Fractional Quantity2 %' =
+			
+			DIVIDE(
+			    COALESCE(
+			        CALCULATE(
+			            COUNTROWS('gold target_sales'),
+			            'gold target_sales'[is_fractional] = TRUE()
+			        ),
+			        0
+			    ),
+			    COUNTROWS('gold target_sales'),
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 57ad1eb5-055c-47d1-83e6-a0cce629eb4f
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e30fac32-ddb6-4506-9f3c-132f973a250d
+		summarizeBy: count
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSubcategoryKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 135936fc-3246-47bf-a267-50a651a71618
+		summarizeBy: count
+		sourceColumn: ProductSubcategoryKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSKU
+		dataType: string
+		lineageTag: bca9509f-d9c1-4c09-8521-8f635f344f51
+		summarizeBy: none
+		sourceColumn: ProductSKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelName
+		dataType: string
+		lineageTag: 544f3c1f-79f6-4eca-b32d-168ae04be982
+		summarizeBy: none
+		sourceColumn: ModelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductColor
+		dataType: string
+		lineageTag: 4e216945-33de-4cf2-b7bd-93f0bdf3e8a6
+		summarizeBy: none
+		sourceColumn: ProductColor
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductSize
+		dataType: string
+		lineageTag: d5d84c0c-923d-4feb-8887-0f198610df61
+		summarizeBy: none
+		sourceColumn: ProductSize
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCost
+		dataType: double
+		lineageTag: 79175cd4-f175-456d-b2cd-73aa1a67a40a
+		summarizeBy: sum
+		sourceColumn: ProductCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ProductPrice
+		dataType: double
+		lineageTag: 24e12ccd-8bfa-424d-b7a5-d35fd6df34bb
+		summarizeBy: sum
+		sourceColumn: ProductPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OrderDateKey
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d86568a7-c075-4d15-a565-be0cdc27c772
+		summarizeBy: none
+		sourceColumn: OrderDateKey
+
+		variation Variation
+			isDefault
+			relationship: c2dd9881-fd2f-4a78-9edb-03ffa9174189
+			defaultHierarchy: LocalDateTable_3825d9c9-8f80-4626-b73b-d9b7e795ecbb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Quantity
+		dataType: double
+		lineageTag: 758523d3-2e30-465e-9047-e4c2feed205c
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_fractional
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e8f5b7cb-7bdf-4728-ad41-64c18f2a96de
+		summarizeBy: none
+		sourceColumn: is_fractional
+
+		annotation SummarizationSetBy = Automatic
+
+	column profit
+		dataType: double
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: b100f6f6-aabf-4382-9725-ffb888803a3d
+		summarizeBy: sum
+		sourceColumn: profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column MonthStart =
+			
+			DATE(
+			    YEAR('gold target_sales'[OrderDateKey]),
+			    MONTH('gold target_sales'[OrderDateKey]),
+			    1
+			)
+		formatString: General Date
+		lineageTag: 381babe6-5fb3-48ca-a45b-94c841bb566c
+		summarizeBy: none
+
+		variation Variation
+			isDefault
+			relationship: 63031513-9d71-4802-8366-1d7c4f317d7b
+			defaultHierarchy: LocalDateTable_dbf8cbbb-f354-46a6-83c7-e4f419206312.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'gold target_sales' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("oqcigfpqzytehcg3s3s2wam5ri-2gqr6aafuhue5cpashomcvggje.datawarehouse.fabric.microsoft.com", "squiddle_lakehouse"),
+				    gold_target_sales = Source{[Schema="gold",Item="target_sales"]}[Data]
+				in
+				    gold_target_sales
+
+	annotation PBI_ResultType = Table
+

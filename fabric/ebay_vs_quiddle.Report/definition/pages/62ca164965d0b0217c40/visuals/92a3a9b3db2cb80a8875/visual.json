@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "92a3a9b3db2cb80a8875",
+  "position": {
+    "x": 860.60606060606051,
+    "y": 951.5151515151515,
+    "z": 9000,
+    "height": 56.578947368421055,
+    "width": 673.68421052631584,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Fractional quantities affect 99.18% of Women's Tights records and 22.47% of Men's Bib-Shorts records. These should be investigated before committing additional investment.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "12pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

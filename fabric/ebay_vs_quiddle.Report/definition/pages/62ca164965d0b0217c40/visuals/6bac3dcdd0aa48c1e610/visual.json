@@ -1,0 +1,306 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "6bac3dcdd0aa48c1e610",
+  "position": {
+    "x": 23.076923076923077,
+    "y": 633.84615384615381,
+    "z": 0,
+    "height": 373.68421052631578,
+    "width": 673.68421052631584,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold ebay_benchmark"
+                    }
+                  },
+                  "Property": "search_category"
+                }
+              },
+              "queryRef": "gold ebay_benchmark.search_category",
+              "nativeQueryRef": "search_category",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold ebay_benchmark"
+                        }
+                      },
+                      "Property": "max_price"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Sum(gold ebay_benchmark.max_price)",
+              "nativeQueryRef": "Max of max_price"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold ebay_benchmark"
+                        }
+                      },
+                      "Property": "min_price"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Sum(gold ebay_benchmark.min_price)",
+              "nativeQueryRef": "Max of min_price"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold ebay_benchmark"
+                        }
+                      },
+                      "Property": "listing_count"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold ebay_benchmark.listing_count)",
+              "nativeQueryRef": "Sum of listing_count"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold ebay_benchmark"
+                        }
+                      },
+                      "Property": "Squiddle Price"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold ebay_benchmark.Squiddle Price)",
+              "nativeQueryRef": "Sum of Squiddle Price"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "gold ebay_benchmark"
+                        }
+                      },
+                      "Property": "median_price"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(gold ebay_benchmark.median_price)",
+              "nativeQueryRef": "Sum of median_price"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "gold ebay_benchmark"
+                      }
+                    },
+                    "Property": "Squiddle Price"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Squiddle Price vs eBay Median Prices'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2f39fae2149a0453307e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "gold ebay_benchmark"
+              }
+            },
+            "Property": "search_category"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "159b44f3dc24c27a4232",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold ebay_benchmark"
+                  }
+                },
+                "Property": "Squiddle Price"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "204e54711d0749d16480",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold ebay_benchmark"
+                  }
+                },
+                "Property": "median_price"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "9685f574e32d43c44bdc",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold ebay_benchmark"
+                  }
+                },
+                "Property": "max_price"
+              }
+            },
+            "Function": 4
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b74b9687945b0ba20a5d",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold ebay_benchmark"
+                  }
+                },
+                "Property": "min_price"
+              }
+            },
+            "Function": 4
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "fa4cb310665c02e3a270",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold ebay_benchmark"
+                  }
+                },
+                "Property": "listing_count"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "ebay_vs_quiddle"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4f8f9377-e3c5-a02e-4d56-06c5bdfb600b"
+  }
+}

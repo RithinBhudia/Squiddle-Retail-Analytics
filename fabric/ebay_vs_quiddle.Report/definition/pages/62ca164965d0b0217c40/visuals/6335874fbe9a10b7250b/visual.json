@@ -1,0 +1,135 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "6335874fbe9a10b7250b",
+  "position": {
+    "x": 23.076923076923077,
+    "y": 232.30769230769229,
+    "z": 2000,
+    "height": 336.92307692307691,
+    "width": 672.30769230769226,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold target_sales"
+                    }
+                  },
+                  "Property": "ModelName"
+                }
+              },
+              "queryRef": "gold target_sales.ModelName",
+              "nativeQueryRef": "ModelName",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold target_sales"
+                    }
+                  },
+                  "Property": "Average Monthly Profit"
+                }
+              },
+              "queryRef": "gold target_sales.Average Monthly Profit",
+              "nativeQueryRef": "Average Monthly Profit"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "gold target_sales"
+                  }
+                },
+                "Property": "Average Monthly Profit"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'\tAverage Monthly Profit by Product'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "65cb12348d438484a3b8",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "gold target_sales"
+              }
+            },
+            "Property": "Average Monthly Profit"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "bb21c43915bc250335a2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "gold target_sales"
+              }
+            },
+            "Property": "ModelName"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

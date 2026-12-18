@@ -1,0 +1,77 @@
+table 'gold ebay_benchmark'
+	lineageTag: 55a0433e-62c7-429b-8dbe-ded0d4403799
+
+	column search_category
+		dataType: string
+		lineageTag: cfe75804-fc5f-4556-a301-aa605ec60a28
+		summarizeBy: none
+		sourceColumn: search_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column listing_count
+		dataType: int64
+		formatString: 0
+		lineageTag: ac8dd52e-76f3-4803-8929-efe58971e164
+		summarizeBy: sum
+		sourceColumn: listing_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_price
+		dataType: double
+		formatString: "£"#,0.00;-"£"#,0.00;"£"#,0.00
+		lineageTag: aef6b136-d1c8-411a-9c0c-749657ac696f
+		summarizeBy: sum
+		sourceColumn: median_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	column min_price
+		dataType: double
+		lineageTag: b377e63c-3295-4978-a998-f6861a818757
+		summarizeBy: sum
+		sourceColumn: min_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column max_price
+		dataType: double
+		lineageTag: c9ec79bc-67b5-456f-8594-a2b32f0e3afa
+		summarizeBy: sum
+		sourceColumn: max_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Squiddle Price' =
+			
+			SWITCH(
+			    'gold ebay_benchmark'[search_category],
+			    "Mens Bib Shorts", 89.99,
+			    "Womens Tights", 74.99,
+			    "Mens Sports Shorts", 59.99
+			)
+		lineageTag: e5920e86-9d07-4941-bba5-d8f1eae844a3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'gold ebay_benchmark' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("oqcigfpqzytehcg3s3s2wam5ri-2gqr6aafuhue5cpashomcvggje.datawarehouse.fabric.microsoft.com", "squiddle_lakehouse"),
+				    gold_ebay_benchmark = Source{[Schema="gold",Item="ebay_benchmark"]}[Data]
+				in
+				    gold_ebay_benchmark
+
+	annotation PBI_ResultType = Table
+

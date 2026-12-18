@@ -1,0 +1,21 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["gold target_sales","gold ebay_benchmark"]
+
+ref table 'gold target_sales'
+ref table DateTableTemplate_a00ccf86-eb15-4bd6-8679-31931bcdcac3
+ref table LocalDateTable_3825d9c9-8f80-4626-b73b-d9b7e795ecbb
+ref table 'gold ebay_benchmark'
+ref table LocalDateTable_dbf8cbbb-f354-46a6-83c7-e4f419206312
+
+ref cultureInfo en-US
+

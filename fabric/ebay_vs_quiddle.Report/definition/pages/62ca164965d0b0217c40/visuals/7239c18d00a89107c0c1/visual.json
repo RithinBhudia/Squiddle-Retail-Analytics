@@ -1,0 +1,50 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "7239c18d00a89107c0c1",
+  "position": {
+    "x": 22.448979591836736,
+    "y": 134.69387755102042,
+    "z": 5000,
+    "height": 97.959183673469383,
+    "width": 710.20408163265313,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Executive recommendation",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontFamily": "DIN",
+                      "fontSize": "16pt",
+                      "textDecoration": "underline"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Prioritise Men's Bib-Shorts for a controlled discount trial rather than committing all available investment. Although Women's Tights generate the highest reported monthly profit, significant quantity anomalies reduce confidence in their performance. Men's Bib-Shorts demonstrate strong profitability with fewer data quality concerns.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "11pt"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

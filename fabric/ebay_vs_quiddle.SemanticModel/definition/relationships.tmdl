@@ -1,0 +1,10 @@
+relationship c2dd9881-fd2f-4a78-9edb-03ffa9174189
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold target_sales'.OrderDateKey
+	toColumn: LocalDateTable_3825d9c9-8f80-4626-b73b-d9b7e795ecbb.Date
+
+relationship 63031513-9d71-4802-8366-1d7c4f317d7b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'gold target_sales'.MonthStart
+	toColumn: LocalDateTable_dbf8cbbb-f354-46a6-83c7-e4f419206312.Date
+

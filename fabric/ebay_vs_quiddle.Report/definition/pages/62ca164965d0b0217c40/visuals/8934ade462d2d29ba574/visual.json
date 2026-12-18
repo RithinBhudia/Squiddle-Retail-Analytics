@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "8934ade462d2d29ba574",
+  "position": {
+    "x": 29.787234042553195,
+    "y": 1008.5106382978724,
+    "z": 7000,
+    "height": 72.3404255319149,
+    "width": 657.44680851063833,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Squiddle's prices substantially exceed eBay median prices, suggesting an opportunity to test discounting. However, listing prices do not reflect completed sales or necessarily account for differences in brand and quality.",
+                    "textStyle": {
+                      "fontFamily": "DIN",
+                      "fontSize": "12pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
