@@ -6,7 +6,18 @@
 # META   "kernel_info": {
 # META     "name": "synapse_pyspark"
 # META   },
-# META   "dependencies": {}
+# META   "dependencies": {
+# META     "lakehouse": {
+# META       "default_lakehouse": "137e9ddd-3ecb-48c9-b448-a543de46bcbc",
+# META       "default_lakehouse_name": "squiddle_lakehouse",
+# META       "default_lakehouse_workspace_id": "001fa1d1-a105-4ee8-89e0-91dcc154c649",
+# META       "known_lakehouses": [
+# META         {
+# META           "id": "137e9ddd-3ecb-48c9-b448-a543de46bcbc"
+# META         }
+# META       ]
+# META     }
+# META   }
 # META }
 
 # CELL ********************
@@ -409,6 +420,60 @@ ebay_cleaned.groupBy("search_category").pivot("is_comparable").count().show()
 ebay_cleaned.filter(
     col("is_comparable") & ~col("is_relevant")
 ).count()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+# dataframe for only comparable ebay items
+ebay_comparable = ebay_cleaned.filter(
+    col("is_comparable") == True
+)
+
+# how many of the extracted items made it to comparable
+ebay_comparable.groupby("search_category").count().show()
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
+# CELL ********************
+
+from pyspark.sql.functions import median, min, max, count
+
+ebay_benchmark = ebay_comparable.groupBy(
+    "search_category"
+).agg(
+    count("*").alias("listing_count"),
+    median("price").alias("median_price"),
+    min("price").alias("min_price"),
+    max("price").alias("max_price")
+)
+
+ebay_benchmark.show()
+
+
+# save the benchmark results to the gold schema for pretty dashboarding.
+spark.sql("CREATE SCHEMA IF NOT EXISTS gold")
+ebay_benchmark.write.format("delta").mode("overwrite").saveAsTable("gold.ebay_benchmark")
 
 # METADATA ********************
 
